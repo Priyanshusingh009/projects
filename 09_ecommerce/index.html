@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopSphere | Modern E-Commerce Store</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand" id="brand-logo">
+        <span class="brand-icon">🛍️</span>
+        <span class="brand-name">ShopSphere</span>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" placeholder="Search products, brands, or categories..." autocomplete="off">
+        <button id="clear-search-btn" class="clear-btn" aria-label="Clear search" style="display: none;">&times;</button>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="nav-actions">
+        <button id="cart-toggle-btn" class="cart-btn" aria-label="View Cart">
+          <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span id="cart-badge" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">Special Season Sale</span>
+      <h1 class="hero-title">Upgrade Your Lifestyle with Handcrafted Quality</h1>
+      <p class="hero-subtitle">Explore top-rated electronics, fashion, and fine jewelry curated for you.</p>
+    </div>
+  </section>
+
+  <!--  MAIN CONTENT  -->
+  <main class="store-container">
+    <!-- Controls: Categories & Sorting -->
+    <section class="controls-section">
+      <div class="category-filters" id="category-filters">
+        <button class="filter-chip active" data-category="all">All Products</button>
+        <button class="filter-chip" data-category="men's clothing">Men's Fashion</button>
+        <button class="filter-chip" data-category="women's clothing">Women's Fashion</button>
+        <button class="filter-chip" data-category="electronics">Electronics</button>
+        <button class="filter-chip" data-category="jewelery">Jewelry</button>
+      </div>
+
+      <div class="sort-wrapper">
+        <label for="sort-select">Sort By:</label>
+        <select id="sort-select" class="sort-dropdown">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+          <option value="name-az">Name: A to Z</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Results Status Bar -->
+    <div class="results-meta">
+      <span id="results-count">Loading products...</span>
+    </div>
+
+    <!-- Product Grid Container -->
+    <section class="products-grid" id="products-grid">
+      <!-- Loading Skeleton Cards -->
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </section>
+  </main>
+
+  <!-- ================= CART DRAWER & BACKDROP ================= -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <h3>Shopping Cart</h3>
+        <span id="drawer-count" class="drawer-badge">0 items</span>
+      </div>
+      <button id="close-cart-btn" class="close-btn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <!-- Scrollable Items List -->
+    <div class="drawer-items" id="cart-items">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Drawer Footer / Summary -->
+    <div class="drawer-footer" id="drawer-footer">
+      <div class="summary-line">
+        <span>Subtotal:</span>
+        <span id="summary-subtotal">$0.00</span>
+      </div>
+      <div class="summary-line">
+        <span>Estimated Tax (5%):</span>
+        <span id="summary-tax">$0.00</span>
+      </div>
+      <div class="summary-line">
+        <span>Shipping:</span>
+        <span id="summary-shipping">Free</span>
+      </div>
+      <div class="summary-total">
+        <span>Total:</span>
+        <span id="summary-total">$0.00</span>
+      </div>
+
+      <button id="checkout-btn" class="primary-btn checkout-btn">
+        Proceed to Checkout
+      </button>
+      <button id="clear-cart-btn" class="text-btn clear-cart-btn">
+        Clear All Items
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= CHECKOUT MODAL ================= -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="close-modal-btn">&times;</button>
+      <div class="modal-body" id="modal-content">
+        <h2>Complete Your Order</h2>
+        <p class="modal-desc">Enter your shipping details below to simulate order checkout.</p>
+        
+        <form id="checkout-form" class="checkout-form">
+          <div class="form-group">
+            <label for="cust-name">Full Name *</label>
+            <input type="text" id="cust-name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="cust-email">Email Address *</label>
+            <input type="email" id="cust-email" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="cust-address">Delivery Address *</label>
+            <input type="text" id="cust-address" placeholder="123 Shopping Street, City, Country" required>
+          </div>
+          
+          <div class="order-preview-box">
+            <div class="preview-row">
+              <span>Items in Order:</span>
+              <span id="preview-items-count">0</span>
+            </div>
+            <div class="preview-row total-highlight">
+              <span>Grand Total:</span>
+              <span id="preview-total-amount">$0.00</span>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn place-order-btn">
+            Place Order (Simulated)
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toast" class="toast">
+    <span class="toast-icon">✓</span>
+    <span id="toast-message" class="toast-message">Item added to cart!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
