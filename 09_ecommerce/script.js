@@ -204,14 +204,48 @@ function renderProducts(products) {
           </div>
           <div class="card-footer">
             <span class="card-price">$${Number(product.price).toFixed(2)}</span>
-            <button class="add-cart-btn" onclick="addToCart(${product.id})">
-              Add to Cart
-            </button>
+            <div class="card-action">${getCardActionHTML(product.id)}</div>
           </div>
         </div>
       </article>
     `;
   }).join('');
+}
+
+/**
+ * Returns "Add to Cart" button or inline "- qty +" stepper for a product card
+ */
+function getCardActionHTML(productId) {
+  const existingItem = cart.find(item => item.id === productId);
+
+  if (existingItem) {
+    return `
+      <div class="card-qty-control" aria-label="Quantity selector">
+        <button class="card-qty-btn" onclick="updateQuantity(${productId}, -1)" aria-label="Decrease quantity">&minus;</button>
+        <span class="card-qty-value">${existingItem.quantity}</span>
+        <button class="card-qty-btn" onclick="updateQuantity(${productId}, 1)" aria-label="Increase quantity">+</button>
+      </div>
+    `;
+  }
+
+  return `
+    <button class="add-cart-btn" onclick="addToCart(${productId})">
+      Add to Cart
+    </button>
+  `;
+}
+
+/**
+ * Syncs visible product card action buttons with the current cart without re-rendering images
+ */
+function syncProductCardButtons() {
+  document.querySelectorAll('.product-card[data-id]').forEach(card => {
+    const productId = Number(card.getAttribute('data-id'));
+    const actionWrap = card.querySelector('.card-action');
+    if (actionWrap) {
+      actionWrap.innerHTML = getCardActionHTML(productId);
+    }
+  });
 }
 
 /**
@@ -374,6 +408,9 @@ function updateCartUI() {
   if (previewItemsCount) previewItemsCount.textContent = totalItemCount;
   if (previewTotalAmount) previewTotalAmount.textContent = `$${grandTotal.toFixed(2)}`;
 
+  // Keep product card "Add to Cart" / "- qty +" controls in sync
+  syncProductCardButtons();
+
   // 4. Render Cart Items List
   if (cart.length === 0) {
     cartItemsContainer.innerHTML = `
@@ -386,12 +423,14 @@ function updateCartUI() {
     checkoutBtn.disabled = true;
     checkoutBtn.style.opacity = '0.5';
     checkoutBtn.style.cursor = 'not-allowed';
+    clearCartBtn.style.display = 'none';
     return;
   }
 
   checkoutBtn.disabled = false;
   checkoutBtn.style.opacity = '1';
   checkoutBtn.style.cursor = 'pointer';
+  clearCartBtn.style.display = 'block';
 
   cartItemsContainer.innerHTML = cart.map(item => `
     <div class="cart-item" data-id="${item.id}">

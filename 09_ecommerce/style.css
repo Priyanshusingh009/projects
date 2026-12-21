@@ -451,6 +451,53 @@ body {
   transform: scale(0.96);
 }
 
+/* Inline Quantity Stepper on Product Card */
+.card-action {
+  display: inline-flex;
+  align-items: center;
+}
+
+.card-qty-control {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+}
+
+.card-qty-btn {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  width: 34px;
+  height: 36px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.card-qty-btn:hover {
+  background: var(--primary-hover);
+}
+
+.card-qty-btn:active {
+  transform: scale(0.92);
+}
+
+.card-qty-value {
+  min-width: 28px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  user-select: none;
+}
+
 /* Skeleton Loading State */
 .skeleton-card {
   height: 380px;
